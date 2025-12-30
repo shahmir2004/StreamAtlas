@@ -1,14 +1,46 @@
 .movie-row {
-  margin-bottom: 3rem;
+  margin-bottom: 3.5rem;
   position: relative;
 }
 
 .movie-row-title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
   padding: 0 4%;
   color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.movie-row-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.1), transparent);
+  max-width: 200px;
+}
+
+.movie-row-title-icon {
+  font-size: 1.1rem;
+  color: #1ce783;
+}
+
+.movie-row-see-all {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.movie-row-see-all:hover {
+  color: #1ce783;
 }
 
 .movie-row-container {
@@ -17,9 +49,9 @@
 
 .movie-row-content {
   display: flex;
-  gap: 15px;
+  gap: 18px;
   overflow-x: auto;
-  padding: 10px 4%;
+  padding: 15px 4%;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -29,34 +61,63 @@
   display: none;
 }
 
+/* Scroll fade indicators */
+.movie-row-content::before,
+.movie-row-content::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.movie-row-content::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(10, 10, 10, 1), transparent);
+}
+
+.movie-row-content::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(10, 10, 10, 1), transparent);
+}
+
+.movie-row:hover .movie-row-content::before,
+.movie-row:hover .movie-row-content::after {
+  opacity: 1;
+}
+
 .movie-row-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 20;
-  width: 50px;
-  height: 100%;
-  background: linear-gradient(to right, rgba(10, 10, 10, 0.9), transparent);
-  border: none;
+  z-index: 25;
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
   color: #fff;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .movie-row-arrow.left {
-  left: 0;
-  padding-left: 10px;
+  left: 10px;
 }
 
 .movie-row-arrow.right {
-  right: 0;
-  background: linear-gradient(to left, rgba(10, 10, 10, 0.9), transparent);
-  padding-right: 10px;
+  right: 10px;
 }
 
 .movie-row:hover .movie-row-arrow {
@@ -65,29 +126,100 @@
 
 .movie-row-arrow:hover {
   color: #1ce783;
+  border-color: #1ce783;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 
+    0 6px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(28, 231, 131, 0.2);
+}
+
+.movie-row-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.movie-row-arrow:disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed;
+}
+
+/* Loading State */
+.movie-row-loading {
+  display: flex;
+  gap: 18px;
+  padding: 15px 4%;
+}
+
+.movie-row-loading-card {
+  flex-shrink: 0;
+  width: 220px;
+  aspect-ratio: 2/3;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+  background-size: 200% 200%;
+  animation: shimmerLoad 1.5s ease infinite;
+  border-radius: 16px;
+}
+
+@keyframes shimmerLoad {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Empty State */
+.movie-row-empty {
+  padding: 40px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
 }
 
 /* Responsive */
+@media (max-width: 1100px) {
+  .movie-row-content {
+    gap: 15px;
+  }
+  
+  .movie-row-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+  }
+}
+
 @media (max-width: 900px) {
   .movie-row-title {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+  }
+
+  .movie-row-title::after {
+    display: none;
   }
 
   .movie-row-arrow {
+    display: none;
+  }
+  
+  .movie-row-content::before,
+  .movie-row-content::after {
     display: none;
   }
 }
 
 @media (max-width: 600px) {
   .movie-row {
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
   }
 
   .movie-row-title {
     font-size: 1.1rem;
+    margin-bottom: 0.8rem;
   }
 
   .movie-row-content {
-    gap: 10px;
+    gap: 12px;
+    padding: 10px 4%;
+  }
+  
+  .movie-row-see-all {
+    font-size: 0.75rem;
   }
 }

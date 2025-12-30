@@ -1,12 +1,13 @@
 .movie-details-page {
   padding-top: 68px;
   min-height: 100vh;
+  background: #0a0a0a;
 }
 
 .movie-details-hero {
   position: relative;
-  height: 70vh;
-  min-height: 450px;
+  height: 75vh;
+  min-height: 500px;
   background-size: cover;
   background-position: center top;
   background-color: #0a0a0a;
@@ -15,27 +16,40 @@
 .movie-details-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 40%, transparent 100%),
-              linear-gradient(to top, #0a0a0a 0%, transparent 50%);
+  background: 
+    linear-gradient(to right, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.4) 70%, transparent 100%),
+    linear-gradient(to top, #0a0a0a 0%, rgba(10,10,10,0.8) 20%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(28, 231, 131, 0.08) 0%, transparent 50%);
 }
 
 .movie-details-content {
   position: relative;
   z-index: 10;
   display: flex;
-  gap: 40px;
-  padding: 80px 4% 40px;
+  gap: 50px;
+  padding: 80px 4% 50px;
   max-width: 1400px;
 }
 
 .movie-poster {
   flex-shrink: 0;
-  width: 280px;
+  width: 300px;
   aspect-ratio: 2/3;
-  border-radius: 12px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.7),
+    0 0 40px rgba(28, 231, 131, 0.1);
   background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+}
+
+.movie-poster:hover {
+  transform: scale(1.02);
+  box-shadow: 
+    0 25px 70px rgba(0,0,0,0.8),
+    0 0 50px rgba(28, 231, 131, 0.15);
 }
 
 .movie-poster img {
@@ -64,136 +78,196 @@
 }
 
 .movie-info h1 {
-  font-size: 2.8rem;
-  margin: 0 0 12px;
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0 0 16px;
   line-height: 1.1;
+  background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.85) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .movie-meta {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
-  color: #b3b3b3;
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.95rem;
 }
 
+.movie-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .movie-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: #ffc107;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.movie-rating svg {
+  font-size: 1.1rem;
 }
 
 .movie-age-rating {
-  padding: 2px 8px;
-  border: 1px solid #b3b3b3;
-  border-radius: 4px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
   font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .movie-genres {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .genre-tag {
-  padding: 6px 14px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 20px;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
   font-size: 0.85rem;
+  font-weight: 500;
   color: #e5e5e5;
+  transition: all 0.3s ease;
+}
+
+.genre-tag:hover {
+  background: rgba(28, 231, 131, 0.15);
+  border-color: rgba(28, 231, 131, 0.3);
+  color: #1ce783;
 }
 
 .movie-description {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #ccc;
-  margin-bottom: 24px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 28px;
   max-width: 700px;
 }
 
 .movie-actions {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 28px;
+  gap: 10px;
+  padding: 14px 32px;
   font-size: 1rem;
-  font-weight: 600;
-  border-radius: 6px;
+  font-weight: 700;
+  border-radius: 14px;
   border: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .action-btn.primary {
-  background: #1ce783;
+  background: linear-gradient(135deg, #1ce783 0%, #04d361 100%);
   color: #000;
+  box-shadow: 0 4px 20px rgba(28, 231, 131, 0.3);
 }
 
 .action-btn.primary:hover {
-  background: #04d361;
-  box-shadow: 0 4px 20px rgba(28,231,131,0.4);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 10px 40px rgba(28, 231, 131, 0.4),
+    0 0 30px rgba(28, 231, 131, 0.2);
 }
 
 .action-btn.secondary {
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
 .action-btn.secondary:hover {
-  background: rgba(255,255,255,0.25);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
 }
 
 .action-btn.secondary.active {
-  background: #1ce783;
+  background: linear-gradient(135deg, #1ce783 0%, #04d361 100%);
+  border-color: transparent;
   color: #000;
 }
 
 /* Cast & Crew */
 .movie-cast {
-  padding: 40px 4%;
+  padding: 50px 4%;
 }
 
 .movie-cast h3 {
-  margin-bottom: 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #fff;
 }
 
 .cast-list {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   overflow-x: auto;
-  padding-bottom: 10px;
+  padding-bottom: 15px;
+  scrollbar-width: none;
+}
+
+.cast-list::-webkit-scrollbar {
+  display: none;
 }
 
 .cast-item {
   flex-shrink: 0;
   text-align: center;
-  width: 100px;
+  width: 110px;
+  transition: all 0.3s ease;
+}
+
+.cast-item:hover {
+  transform: translateY(-5px);
 }
 
 .cast-avatar {
-  width: 80px;
-  height: 80px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
-  margin: 0 auto 8px;
+  margin: 0 auto 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
   color: rgba(255,255,255,0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.cast-item:hover .cast-avatar {
+  border-color: rgba(28, 231, 131, 0.5);
+  box-shadow: 0 0 20px rgba(28, 231, 131, 0.2);
 }
 
 .cast-name {
   font-size: 0.85rem;
+  font-weight: 600;
   color: #e5e5e5;
 }
 
@@ -204,46 +278,68 @@
 
 /* Reviews */
 .movie-reviews {
-  padding: 40px 4%;
-  background: rgba(255,255,255,0.02);
+  padding: 50px 4%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.02) 50%, transparent 100%);
 }
 
 .movie-reviews h3 {
-  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #fff;
 }
 
 .reviews-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   max-width: 800px;
 }
 
 .review-card {
-  padding: 20px;
-  background: rgba(255,255,255,0.03);
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.05);
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+}
+
+.review-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
 }
 
 .review-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .review-author {
-  font-weight: 600;
+  font-weight: 700;
+  color: #fff;
 }
 
 .review-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   color: #ffc107;
+  font-weight: 600;
 }
 
 .review-text {
-  color: #b3b3b3;
-  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Similar Movies Section */
+.similar-movies {
+  padding: 50px 0;
 }
 
 /* Responsive */
@@ -253,14 +349,15 @@
     align-items: center;
     text-align: center;
     padding-top: 40px;
+    gap: 30px;
   }
 
   .movie-poster {
-    width: 200px;
+    width: 220px;
   }
 
   .movie-info h1 {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
 
   .movie-meta,
@@ -272,6 +369,11 @@
   .movie-description {
     text-align: left;
   }
+  
+  .movie-cast h3,
+  .movie-reviews h3 {
+    font-size: 1.3rem;
+  }
 }
 
 @media (max-width: 600px) {
@@ -281,15 +383,31 @@
   }
 
   .movie-poster {
-    width: 160px;
+    width: 180px;
   }
 
   .movie-info h1 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
   .action-btn {
-    padding: 10px 20px;
+    padding: 12px 22px;
     font-size: 0.9rem;
+    border-radius: 12px;
+  }
+  
+  .movie-description {
+    font-size: 0.95rem;
+  }
+  
+  .movie-cast,
+  .movie-reviews {
+    padding: 35px 4%;
+  }
+  
+  .review-card {
+    padding: 18px;
+    border-radius: 12px;
   }
 }
+

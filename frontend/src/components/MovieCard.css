@@ -3,26 +3,34 @@
   text-decoration: none;
   color: inherit;
   flex-shrink: 0;
-  width: 200px;
-  transition: transform 0.3s ease, z-index 0s 0.3s;
+  width: 220px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  perspective: 1000px;
 }
 
 .movie-card:hover {
-  transform: scale(1.08);
-  z-index: 10;
-  transition: transform 0.3s ease, z-index 0s;
+  transform: scale(1.08) translateY(-8px);
+  z-index: 20;
 }
 
 .movie-card-poster {
   position: relative;
   width: 100%;
   aspect-ratio: 2/3;
-  border-radius: 8px;
+  border-radius: 16px;
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  background-color: #1a1a1a;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background-color: var(--bg-tertiary, #1a1a1a);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.movie-card:hover .movie-card-poster {
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(28, 231, 131, 0.15);
 }
 
 .movie-card-placeholder {
@@ -34,13 +42,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .movie-card-placeholder span {
   font-size: 4rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.2);
+  font-weight: 800;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .movie-card-overlay {
@@ -49,13 +67,18 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 50%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.5) 40%,
+    transparent 70%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: all 0.4s ease;
 }
 
 .movie-card:hover .movie-card-overlay {
@@ -63,92 +86,157 @@
 }
 
 .movie-card-play {
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: #1ce783;
+  background: linear-gradient(135deg, #1ce783 0%, #04d361 100%);
   border: none;
   color: #000;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   padding-left: 4px;
+  box-shadow: 0 4px 20px rgba(28, 231, 131, 0.4);
+  transform: scale(0.8);
+  opacity: 0;
+}
+
+.movie-card:hover .movie-card-play {
+  transform: scale(1);
+  opacity: 1;
 }
 
 .movie-card-play:hover {
-  transform: scale(1.1);
-  background: #04d361;
+  transform: scale(1.15) !important;
+  box-shadow: 0 6px 30px rgba(28, 231, 131, 0.6);
 }
 
 .movie-card-list {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 36px;
-  height: 36px;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.7);
-  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   color: #fff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.movie-card:hover .movie-card-list {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .movie-card-list:hover {
   border-color: #1ce783;
   color: #1ce783;
-  transform: scale(1.1);
+  transform: scale(1.1) translateY(0) !important;
+  background: rgba(28, 231, 131, 0.15);
 }
 
 .movie-card-list.in-list {
-  background: #1ce783;
+  background: linear-gradient(135deg, #1ce783 0%, #04d361 100%);
   border-color: #1ce783;
+  color: #000;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Trending/New Badges */
+.movie-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 20px;
+  z-index: 5;
+}
+
+.movie-card-badge.trending {
+  background: linear-gradient(135deg, #1ce783 0%, #00d4ff 100%);
   color: #000;
 }
 
+.movie-card-badge.new {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+  color: #fff;
+}
+
 .movie-card-info {
-  padding: 12px 4px;
+  padding: 14px 6px;
 }
 
 .movie-card-title {
-  font-size: 0.95rem;
-  font-weight: 500;
-  margin: 0 0 6px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
   color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 0.3s ease;
+}
+
+.movie-card:hover .movie-card-title {
+  color: #1ce783;
 }
 
 .movie-card-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   font-size: 0.85rem;
-  color: #888;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .movie-card-rating {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   color: #ffc107;
+  font-weight: 600;
 }
 
 .movie-card-rating svg {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
 }
 
 /* Responsive */
+@media (max-width: 1100px) {
+  .movie-card {
+    width: 180px;
+  }
+}
+
 @media (max-width: 900px) {
   .movie-card {
     width: 160px;
+  }
+  
+  .movie-card-poster {
+    border-radius: 12px;
+  }
+  
+  .movie-card-play {
+    width: 50px;
+    height: 50px;
+    font-size: 1.1rem;
   }
 }
 
@@ -158,16 +246,21 @@
   }
 
   .movie-card-title {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
   }
 
   .movie-card-meta {
     font-size: 0.75rem;
+    gap: 10px;
   }
 
   .movie-card-play {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     font-size: 1rem;
+  }
+  
+  .movie-card-info {
+    padding: 10px 4px;
   }
 }
