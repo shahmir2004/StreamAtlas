@@ -1,0 +1,44 @@
+/* Global styles for StreamFlix (Hulu-like dark theme) */
+:root{
+  --bg:#060606;
+  --surface:#0a0a0a;
+  --muted:#8b8b8b;
+  --accent:#1ce783;
+  --accent-strong:#04d361;
+  --text:#e5e5e5;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%;}
+body{
+  margin:0;
+  font-family: 'Graphik', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, var(--bg) 0%, #050505 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+a{color:inherit}
+
+.main-content{
+  padding-top: 68px; /* account for navbar */
+  min-height: calc(100vh - 68px);
+}
+
+.loading-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6rem 1rem}
+.loader{
+  width:48px;height:48px;border-radius:50%;border:6px solid rgba(255,255,255,0.08);border-top-color:var(--accent);animation:spin 1s linear infinite;margin-bottom:12px
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.error-screen, .error{padding:3rem 1rem;text-align:center;color:var(--muted)}
+.retry-btn{background:var(--accent);color:#000;padding:10px 18px;border-radius:6px;border:none;cursor:pointer}
+
+/* Small utilities */
+.container{max-width:1200px;margin:0 auto;padding:0 4%}
+
+/* Simple responsive helpers */
+@media (max-width:900px){
+  .container{padding:0 3%}
+}
